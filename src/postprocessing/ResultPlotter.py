@@ -2798,6 +2798,9 @@ class ResultPlotter:
 
         display_name_mapping = country_vars_cfg.get("display_name_mapping", {})
 
+        panel_labels = country_vars_cfg.get("panel_labels", False)
+        panel_label_fontsize = country_vars_cfg.get("panel_label_fontsize", 14)
+
         for ax_idx, col in enumerate(columns):
             ax = axes_flat[ax_idx]
 
@@ -3082,6 +3085,19 @@ class ResultPlotter:
                 fontweight=subplot_title_fontweight,
                 pad=subplot_title_pad,
             )
+
+            if panel_labels:  # a), b), ... in the same style as the beeswarm figures
+                ax.annotate(
+                    f"{chr(ord('a') + ax_idx)})",
+                    xy=(0, 1),
+                    xycoords="axes fraction",
+                    xytext=(0, subplot_title_pad),  # same baseline as the subplot title
+                    textcoords="offset points",
+                    ha="left",
+                    va="bottom",
+                    fontsize=panel_label_fontsize,
+                    fontweight="bold",
+                )
 
             ax.text(
                 0.02,

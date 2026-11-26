@@ -239,6 +239,8 @@ create_descriptives:
 
     n_cols: 3
     n_rows: 2
+    panel_labels: true  # a) to f) above each panel, as the journal requires labelled panels
+    panel_label_fontsize: 14
 
     show_legend: false
     show_configured_min_max_points: false
